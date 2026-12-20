@@ -1,186 +1,262 @@
 <!DOCTYPE html>
 <html lang="en">
-    <head>
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Last Lab</title>
+    <title>The Last Tab</title>
     <link rel="stylesheet" href="style.css">
-    </head>
-    <body>
+</head>
+<body>
 
-        <div class="computer">
+    <div class="computer">
 
-            <header class="top-bar">
-                <div class="computer-name">OLD COMPUTER</div>
-                <div class="top-info">
-                    <span id="connection">Offline</span>
-                    <span id="clock">12:00 PM</span>
-                </div>
-            </header>
+        <header class="top-bar">
+            <div class="computer-name">OLD COMPUTER</div>
 
-            <main class="desktop">
+            <div class="top-info">
+                <span id="connection">Offline</span>
+                <span id="clock">12:00 PM</span>
+            </div>
+        </header>
 
-                <div class="desktop-icons">
 
-                    <button class="desktop-icon" data-window="browser">
-                        <span class="icon">🌐</span>
-                        <span>Internet</span>
-                    </button>
+        <main class="desktop">
 
-                    <button class="desktop-icon" data-window="files">
-                        <span class="icon">📁</span>
-                        <span>My Files</span>
-                    </button>
+            <div class="desktop-icons">
 
-                    <button class="desktop-icon" data-window="messages">
-                        <span class="icon">💬</span>
-                        <span>Messages</span>
-                    </button>
-
-                    <button class="desktop-icon" data-window="trash">
-                        <span class="icon">🗑️</span>
-                        <span>Recycle Bin</span>
-                    </button>
-                </div>
-
-                <section class="window browser-window" id="browser">
-
-                    <div class="window-header">
-                        <span>Internet Explorer - The Last Lab</span>
-                        <div class="window-controls">
-                            <button class="minimize">_</button>
-                            <button class="close">X</button>
-                        </div>
-                    </div>
-
-                    <div class="browser-tabs">
-                        <div class="browser-tab">Untitled Page</div>
-                        <button class="new-tab">+</button>
-                    </div>
-
-                    <div class="browser-toolbar">
-                        <button id="back">←</button>
-                        <button id="forward">→</button>
-                        <button id="refresh">↻</button>
-
-                        <input 
-                        type="text"
-                        id="address"
-                        value="http://archive.local/home">
-
-                        <button id="go">Go</button>
-                    </div>
-
-                    <div class="browser-content">
-
-                        <div class="site-header">
-                            <h1>Northstar Community</h1>
-                            <p>A place for everyone since 2001</p>
-                        </div>
-
-                        <nav class="site-nav">
-                            <button data-page="home">Home</button>
-                            <button data-page="about">About</button>
-                            <button data-page="guestbook">Guestbook</button>
-
-                        </nav>
-
-                        <div class="site-content" id="site-content">
-                            <h2>Welcome back!</h2>
-
-                            <p>
-                                Welcome to the Northstar Community website.
-                                We are glad you stopped by.
-                            </p>
-
-                            <p>
-                                This website was last updated on
-                                October 14, 2005.
-                            </p>
-                            
-                            <hr>
-                            <h3>Site News</h3>
-
-                            <p>
-                                Thanks to everyone who visited our website.
-                                We have some new things coming soon.
-                            </p>
-
-                            <p class="small-text">
-                                Visitors: 001482
-                            </p>
-                        </div>
-                    </div>
-
-                    <div class="browser-footer">
-                        <span>Done</span>
-                        <span>Local Archeive</span>
-                    </div>
-                </section>
-                
-                <section class="window hidden" id="files">
-
-                    <div class="window-header">
-                        <span>My Files</span>
-                        <button class="close">X</button>
-                    </div>
-
-                    <div class="window-content">
-                        <h3>My Documents</h3>
-                        <div class="file-list" id="file-list">
-                            <button class="file-item">📄  welcome.txt</button>
-                            <button class="file-item">📄 readme.txt</button>
-                            <button class="file-item">📁 old_websites</button>
-                        </div>
-                        <div id="file-viewer"></div>
-                    </div>
-                </section>
-
-                <section class="window hidden" id="messages">
-
-                    <div class="wndow-header">
-                        <span>Messsages</span>
-                        <button class="close">X</button>
-                    </div>
-
-                    <div class="window-context">
-                        <h3>Saved Messages</h3>
-
-                        <div id="message-list">
-                            <button class="message-item">Message from Alex</button>
-                            <button class="message-item">Message from Unknown</button>
-                        </div>
-                        <div id="message-viewer"></div>
-                    </div>
-                </section>
-
-                <section class="window hidden" id="trash">
-
-                    <div class="window-header">
-                        <span>Recycle Bin</span>
-                        <button class="close">X</button>
-                    </div>
-
-                    <div class="window-content">
-                        <h3>Deleted Items</h3>
-                        <p>Nothing here...for now.</p>
-                    </div>
-                </section>
-            </main>
-
-            <footer class="taskbar">
-                <button class="start-button">
-                    <span>Start</span>
+                <button class="desktop-icon" data-window="browser">
+                    <span class="icon">🌐</span>
+                    <span>Internet</span>
                 </button>
 
-                <div class="taskbar-apps" id="taskbar-apps"></div>
+                <button class="desktop-icon" data-window="files">
+                    <span class="icon">📁</span>
+                    <span>My Files</span>
+                </button>
 
-                <div class="taskbar-clock" id="taskbar-clock">
-                    12:00 PM
+                <button class="desktop-icon" data-window="messages">
+                    <span class="icon">💬</span>
+                    <span>Messages</span>
+                </button>
+
+                <button class="desktop-icon" data-window="trash">
+                    <span class="icon">🗑️</span>
+                    <span>Recycle Bin</span>
+                </button>
+
+            </div>
+            <section class="window browser-window" id="browser">
+
+                <div class="window-header">
+                    <span>Internet Explorer - The Last Tab</span>
+
+                    <div class="window-controls">
+                        <button class="minimize" type="button">_</button>
+                        <button class="close" type="button">X</button>
+                    </div>
                 </div>
-            </footer>
-        </div>
 
-        <script src="script.js"></script>
-    </body>
+                <div class="browser-tabs">
+                    <div class="browser-tab">Home</div>
+                    <button class="new-tab" type="button">+</button>
+                </div>
+
+                <div class="browser-toolbar">
+
+                    <button id="back" type="button">←</button>
+                    <button id="forward" type="button">→</button>
+                    <button id="refresh" type="button">↻</button>
+
+                    <input
+                        type="text"
+                        id="address"
+                        value="http://archive.local/home"
+                    >
+
+                    <button id="go" type="button">Go</button>
+
+                </div>
+
+                <div class="browser-content">
+
+                    <div class="site-header">
+                        <h1>Northstar Community</h1>
+                        <p>A place for everyone since 2001</p>
+                    </div>
+
+                    <nav class="site-nav">
+                        <button type="button" data-page="home">Home</button>
+                        <button type="button" data-page="about">About</button>
+                        <button type="button" data-page="guestbook">Guestbook</button>
+                        <button type="button" data-page="downloads">Downloads</button>
+                    </nav>
+
+                    <div class="site-content" id="site-content">
+
+                        <h2>Welcome back!</h2>
+
+                        <p>
+                            Welcome to the Northstar Community website.
+                            We are glad you stopped by.
+                        </p>
+
+                        <p>
+                            This website was last updated on
+                            October 14, 2005.
+                        </p>
+
+                        <hr>
+
+                        <h3>Site News</h3>
+
+                        <p>
+                            Thanks to everyone who visited our website.
+                            We have some new things coming soon.
+                        </p>
+
+                        <p class="small-text">
+                            Visitors: 001482
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="browser-footer">
+                    <span>Done</span>
+                    <span>Local Archive</span>
+                </div>
+
+            </section>
+
+            <section class="window hidden" id="files">
+
+                <div class="window-header">
+                    <span>My Files</span>
+                    <button class="close" type="button">X</button>
+                </div>
+
+                <div class="window-content">
+
+                    <h3>My Documents</h3>
+
+                    <div class="file-list" id="file-list">
+
+                        <button class="file-item" data-file="welcome.txt">
+                            📄 welcome.txt
+                        </button>
+
+                        <button class="file-item" data-file="readme.txt">
+                            📄 readme.txt
+                        </button>
+
+                        <button class="file-item" data-file="old_websites">
+                            📁 old_websites
+                        </button>
+
+                    </div>
+
+                    <div id="file-viewer">
+                        Select a file to open it.
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="window hidden" id="messages">
+
+                <div class="window-header">
+                    <span>Messages</span>
+                    <button class="close" type="button">X</button>
+                </div>
+
+                <div class="window-content">
+
+                    <h3>Saved Messages</h3>
+
+                    <div id="message-list">
+
+                        <button class="message-item" data-message="alex">
+                            Message from Alex
+                        </button>
+
+                        <button class="message-item" data-message="unknown">
+                            Message from Unknown
+                        </button>
+
+                    </div>
+
+                    <div id="message-viewer">
+                        Select a message to read it.
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="window hidden" id="trash">
+
+                <div class="window-header">
+                    <span>Recycle Bin</span>
+                    <button class="close" type="button">X</button>
+                </div>
+
+                <div class="window-content">
+
+                    <h3>Deleted Items</h3>
+
+                    <p>Nothing here... for now.</p>
+
+                </div>
+
+            </section>
+
+            <div class="start-menu" id="start-menu">
+
+                <button type="button" data-open="browser">
+                    🌐 Internet
+                </button>
+
+                <button type="button" data-open="files">
+                    📁 My Files
+                </button>
+
+                <button type="button" data-open="messages">
+                    💬 Messages
+                </button>
+
+                <button type="button" data-open="trash">
+                    🗑️ Recycle Bin
+                </button>
+
+                <hr>
+
+                <button type="button" id="restart-game">
+                    Restart Mystery
+                </button>
+
+            </div>
+
+        </main>
+
+        <footer class="taskbar">
+
+            <button class="start-button" type="button">
+                <span>Start</span>
+            </button>
+
+            <div class="taskbar-apps" id="taskbar-apps"></div>
+
+            <div class="taskbar-clock" id="taskbar-clock">
+                12:00 PM
+            </div>
+
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
 </html>
