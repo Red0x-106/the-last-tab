@@ -4,6 +4,8 @@ the last tab is a small mystery puzzle game where you explore an old computer an
 
 the computer has some old files, saved messages and a website that holds clues about what happened to the Northstar Community.
 
+site: [lasttab.red0x.xyz](https://lasttab.red0x.xyz/)
+
 ## how to play
 
 - open the Internet application to explore the Northstar website.
