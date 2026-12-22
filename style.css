@@ -1,509 +1,595 @@
 * {
-    margin: 0;
-    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #008080;
+    margin: 0;
+    padding: 0;
+    background: #999494;
     color: #222;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
     overflow: hidden;
 }
 
-button {
-    font-family: Arial, sans-serif;
-    cursor: pointer;
-    color: #222;
-}
-
-.computer {
-    width: 100%;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
+button,
+input {
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 
 .top-bar {
-    height: 30px;
-    min-height: 30px;
-    background: #243f68;
+    height: 34px;
+    background: #6f6b6b;
     color: white;
+    border-bottom: 2px solid #4c4949;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     padding: 0 10px;
+}
+
+.top-title {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.connection {
     font-size: 12px;
 }
 
-.computer-name {
-    font-weight: bold;
-}
-
-.top-info {
-    display: flex;
-    gap: 15px;
-}
 
 .desktop {
-    flex: 1;
     position: relative;
-    background: #347c79;
-    overflow: hidden;
+    height: calc(100vh - 70px);
+    background: #999494;
+    padding: 15px;
 }
-
 
 .desktop-icons {
     display: flex;
     flex-direction: column;
-    width: 90px;
-    padding: 10px;
-    gap: 12px;
+    width: 85px;
+    gap: 14px;
 }
 
 .desktop-icon {
-    width: 70px;
-    height: 70px;
-    background: transparent;
+    width: 75px;
+    min-height: 65px;
+    padding: 5px;
+    text-align: center;
+    color: #222;
     border: 1px solid transparent;
-    color: white;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-    font-size: 11px;
-}
-
-.desktop-icon:hover {
-    background: #548e8b;
-    border: 1px dotted white;
+    cursor: pointer;
 }
 
 .desktop-icon .icon {
-    font-size: 28px;
+    display: block;
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.desktop-icon span:last-child {
+    display: block;
+    font-size: 12px;
+}
+
+.desktop-icon:hover {
+    background: #aaa5a5;
+    border: 1px solid #777;
 }
 
 
 .window {
     position: absolute;
-    width: 700px;
-    height: 480px;
-    max-width: calc(100% - 20px);
-    max-height: calc(100% - 20px);
-    background: #c0c0c0;
-    border: 2px outset white;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+    background: #d0cccc;
+    border: 2px solid #4f4b4b;
+    box-shadow: 3px 3px 0 #666161;
+    min-width: 300px;
 }
+
+.window.hidden {
+    display: none;
+}
+
+.window-header {
+    height: 28px;
+    background: #777272;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 8px;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: move;
+}
+
+.window-buttons {
+    display: flex;
+    height: 100%;
+}
+
+.window-buttons button {
+    width: 28px;
+    height: 24px;
+    margin-top: 2px;
+    margin-right: 2px;
+    border: 1px solid #454141;
+    background: #aaa5a5;
+    color: #222;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.window-buttons button:hover {
+    background: #bbb6b6;
+}
+
+.window-content {
+    padding: 10px;
+}
+
 
 .browser-window {
-    width: 780px;
-    height: 540px;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
+    width: 760px;
+    height: 510px;
+    left: 150px;
+    top: 55px;
 }
 
-#files {
-    width: 520px;
-    height: 390px;
-    left: 115px;
-    top: 75px;
+.browser-tabs {
+    height: 30px;
+    background: #aaa5a5;
+    border-bottom: 1px solid #666;
+    display: flex;
+    align-items: flex-end;
+    padding-left: 5px;
 }
 
-#messages {
-    width: 520px;
-    height: 390px;
-    left: 160px;
-    top: 95px;
+.browser-tab {
+    background: #d4d0d0;
+    border: 1px solid #777;
+    border-bottom: none;
+    padding: 6px 12px;
+    height: 25px;
+    font-size: 12px;
 }
 
-#trash {
+.browser-toolbar {
+    background: #c2bebe;
+    border-bottom: 1px solid #777;
+    padding: 6px;
+    display: flex;
+    gap: 5px;
+}
+
+.browser-toolbar button {
+    background: #aaa5a5;
+    border: 1px solid #666;
+    padding: 4px 9px;
+    cursor: pointer;
+}
+
+.browser-toolbar button:hover {
+    background: #bdb8b8;
+}
+
+.address-bar {
+    flex: 1;
+    border: 1px solid #666;
+    background: #eeeeee;
+    padding: 5px 7px;
+    color: #333;
+}
+
+.browser-page {
+    height: 400px;
+    background: #eeeeee;
+    border: 1px solid #777;
+    overflow-y: auto;
+}
+
+
+.site-header {
+    background: #999494;
+    border-bottom: 2px solid #555;
+    padding: 14px;
+}
+
+.site-header h1 {
+    margin: 0 0 5px 0;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.site-header p {
+    margin: 0;
+    font-size: 12px;
+}
+
+.site-nav {
+    background: #c5c0c0;
+    border-bottom: 1px solid #777;
+    padding: 5px;
+}
+
+.site-nav button {
+    background: #aaa5a5;
+    border: 1px solid #666;
+    padding: 5px 12px;
+    margin-right: 4px;
+    cursor: pointer;
+}
+
+.site-nav button:hover {
+    background: #bdb8b8;
+}
+
+.site-content {
+    padding: 15px;
+    line-height: 1.5;
+}
+
+.site-content h2 {
+    margin-top: 0;
+    font-size: 19px;
+}
+
+.site-content h3 {
+    font-size: 16px;
+}
+
+.site-content button {
+    background: #aaa5a5;
+    border: 1px solid #666;
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+.site-content button:hover {
+    background: #bbb6b6;
+}
+
+.site-footer {
+    border-top: 1px solid #777;
+    margin-top: 20px;
+    padding-top: 8px;
+    font-size: 11px;
+    color: #555;
+}
+
+
+
+.files-window {
+    width: 570px;
+    min-height: 390px;
+    left: 190px;
+    top: 85px;
+}
+
+.file-path {
+    background: #eeeeee;
+    border: 1px solid #777;
+    padding: 6px;
+    margin-bottom: 8px;
+    font-size: 12px;
+}
+
+.file-list {
+    background: #eeeeee;
+    border: 1px solid #777;
+    min-height: 220px;
+}
+
+.file-item {
+    padding: 9px;
+    border-bottom: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.file-item:last-child {
+    border-bottom: none;
+}
+
+.file-item:hover {
+    background: #d6d2d2;
+}
+
+.file-viewer {
+    margin-top: 8px;
+    background: #eeeeee;
+    border: 1px solid #777;
+    padding: 10px;
+    min-height: 90px;
+}
+
+.file-viewer h3 {
+    margin-top: 0;
+}
+
+.messages-window {
+    width: 600px;
+    min-height: 390px;
+    left: 220px;
+    top: 100px;
+}
+
+.message-list {
+    background: #eeeeee;
+    border: 1px solid #777;
+}
+
+.message-item {
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.message-item:last-child {
+    border-bottom: none;
+}
+
+.message-item:hover {
+    background: #d6d2d2;
+}
+
+.message-viewer {
+    background: #eeeeee;
+    border: 1px solid #777;
+    padding: 10px;
+    margin-top: 8px;
+    min-height: 120px;
+}
+
+.recycle-window {
     width: 450px;
-    height: 330px;
-    left: 200px;
-    top: 110px;
+    left: 250px;
+    top: 120px;
 }
+
+.recycle-content {
+    background: #eeeeee;
+    border: 1px solid #777;
+    padding: 20px;
+    text-align: center;
+}
+
+.backup-box {
+    background: #eeeeee;
+    border: 1px solid #777;
+    padding: 15px;
+    margin-top: 10px;
+}
+
+.password-area {
+    margin-top: 12px;
+}
+
+.password-area input {
+    width: 220px;
+    padding: 7px;
+    border: 1px solid #555;
+    background: white;
+}
+
+.password-area button {
+    padding: 7px 12px;
+    margin-left: 4px;
+    background: #aaa5a5;
+    border: 1px solid #555;
+    cursor: pointer;
+}
+
+.password-area button:hover {
+    background: #bcb7b7;
+}
+
+.hint-box {
+    margin-top: 12px;
+    padding: 10px;
+    background: #d3cece;
+    border: 1px solid #777;
+}
+
+.success-box {
+    margin-top: 12px;
+    padding: 12px;
+    background: #c6c1c1;
+    border: 1px solid #555;
+}
+
+
+.start-menu {
+    position: absolute;
+    left: 5px;
+    bottom: 40px;
+    width: 230px;
+    background: #c7c2c2;
+    border: 2px solid #4f4b4b;
+    box-shadow: 3px 3px 0 #666;
+    padding: 6px;
+    z-index: 9999;
+}
+
+.start-menu.hidden {
+    display: none;
+}
+
+.start-menu-title {
+    background: #777272;
+    color: white;
+    padding: 9px;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.start-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: #c7c2c2;
+    border: 1px solid transparent;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.start-menu button:hover {
+    background: #aaa5a5;
+    border: 1px solid #777;
+}
+
+
+
+.taskbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 36px;
+    background: #777272;
+    border-top: 2px solid #4d4949;
+    display: flex;
+    align-items: center;
+    padding: 3px;
+    z-index: 10000;
+}
+
+.start-button {
+    height: 29px;
+    min-width: 70px;
+    background: #aaa5a5;
+    border: 2px outset #c9c5c5;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.start-button:hover {
+    background: #b8b3b3;
+}
+
+.start-button:active {
+    border-style: inset;
+}
+
+.taskbar-apps {
+    display: flex;
+    gap: 3px;
+    margin-left: 5px;
+    flex: 1;
+}
+
+.taskbar-app {
+    height: 28px;
+    min-width: 120px;
+    max-width: 180px;
+    padding: 5px 10px;
+    background: #aaa5a5;
+    border: 1px solid #555;
+    text-align: left;
+    cursor: pointer;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.taskbar-app:hover {
+    background: #b8b3b3;
+}
+
+.taskbar-app.active {
+    background: #c8c3c3;
+    border-style: inset;
+}
+
+.taskbar-clock {
+    height: 28px;
+    min-width: 70px;
+    padding: 6px 8px;
+    background: #aaa5a5;
+    border: 1px solid #555;
+    text-align: center;
+    font-size: 12px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #777;
+}
+
+a {
+    color: #333;
+}
+
+a:hover {
+    color: #000;
+}
+
+p {
+    margin-top: 7px;
+    margin-bottom: 7px;
+}
+
+ul {
+    padding-left: 22px;
+}
+
+
+
+::-webkit-scrollbar {
+    width: 14px;
+    height: 14px;
+}
+
+::-webkit-scrollbar-track {
+    background: #c0bbbb;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888282;
+    border: 2px solid #c0bbbb;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #777272;
+}
+
+
 
 .hidden {
     display: none !important;
 }
 
 
-.window-header {
-    height: 28px;
-    min-height: 28px;
-    background: #243f68;
-    color: white;
-    padding: 0 6px 0 9px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    font-size: 12px;
-    font-weight: bold;
-    touch-action: none;
-}
+@media (max-width: 700px) {
 
-.window-controls {
-    display: flex;
-    gap: 3px;
-}
+    body {
+        overflow: auto;
+    }
 
-.window-controls button,
-.window-header > button {
-    width: 22px;
-    height: 20px;
-    background: #c0c0c0;
-    border: 2px outset white;
-    font-weight: bold;
-}
+    .desktop {
+        min-height: calc(100vh - 70px);
+        height: auto;
+    }
 
-
-.browser-tabs {
-    height: 29px;
-    min-height: 29px;
-    display: flex;
-    align-items: end;
-    padding: 3px 5px 0;
-    gap: 4px;
-    background: #c0c0c0;
-}
-
-.browser-tab {
-    height: 25px;
-    min-width: 140px;
-    padding: 5px 10px;
-    background: white;
-    border: 1px solid #888;
-    font-size: 11px;
-}
-
-.new-tab {
-    width: 25px;
-    height: 23px;
-    background: #c0c0c0;
-    border: 1px solid #888;
-    font-size: 16px;
-}
-
-.browser-toolbar {
-    height: 36px;
-    min-height: 36px;
-    display: flex;
-    align-items: center;
-    padding: 5px;
-    gap: 5px;
-    background: #c0c0c0;
-}
-
-.browser-toolbar button {
-    height: 25px;
-    min-width: 28px;
-    padding: 2px 7px;
-    background: #c0c0c0;
-    border: 2px outset white;
-}
-
-.browser-toolbar button:active {
-    border: 2px inset white;
-}
-
-#address {
-    height: 25px;
-    flex: 1;
-    min-width: 0;
-    padding: 4px;
-    background: white;
-    border: 1px solid #777;
-    outline: none;
-}
-
-
-.browser-content {
-    flex: 1;
-    overflow-y: auto;
-    background: white;
-    padding: 20px;
-}
-
-.site-header {
-    background: #dce5ed;
-    padding: 20px;
-    border: 1px solid #aaa;
-}
-
-.site-header h1 {
-    font-size: 24px;
-    color: #243f68;
-    margin-bottom: 5px;
-}
-
-.site-header p {
-    font-size: 12px;
-}
-
-.site-nav {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 3px;
-    background: #eee;
-    border: 1px solid #aaa;
-    padding: 5px;
-}
-
-.site-nav button {
-    background: #ddd;
-    border: 1px solid #888;
-    padding: 6px 12px;
-    font-size: 11px;
-}
-
-.site-nav button:hover {
-    background: #ccc;
-}
-
-.site-content {
-    padding: 20px 12px;
-    font-size: 13px;
-    line-height: 1.6;
-    color: #222;
-}
-
-.site-content h2 {
-    font-size: 19px;
-    color: #243f68;
-    margin-bottom: 12px;
-}
-
-.site-content h3 {
-    font-size: 15px;
-    margin: 15px 0 8px;
-}
-
-.site-content p {
-    margin-bottom: 10px;
-}
-
-.site-content hr {
-    border: none;
-    border-top: 1px solid #ccc;
-    margin: 15px 0;
-}
-
-.small-text {
-    font-size: 10px;
-    color: #777;
-}
-
-
-.browser-footer {
-    height: 22px;
-    min-height: 22px;
-    display: flex;
-    justify-content: space-between;
-    padding: 4px 8px;
-    background: #c0c0c0;
-    border-top: 1px solid #999;
-    font-size: 10px;
-}
-
-
-.window-content {
-    flex: 1;
-    overflow-y: auto;
-    background: white;
-    padding: 15px;
-    font-size: 12px;
-}
-
-.window-content h3 {
-    margin-bottom: 15px;
-    font-size: 14px;
-    color: #243f68;
-}
-
-
-.file-list,
-#message-list {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.file-item,
-.message-item {
-    width: 100%;
-    padding: 8px;
-    text-align: left;
-    background: white;
-    border: 1px solid transparent;
-    font-size: 12px;
-}
-
-.file-item:hover,
-.message-item:hover {
-    background: #e5edf5;
-    border: 1px dotted #555;
-}
-
-#file-viewer,
-#message-viewer {
-    margin-top: 15px;
-    padding: 12px;
-    min-height: 80px;
-    background: #f5f5f5;
-    border: 1px solid #aaa;
-    line-height: 1.6;
-}
-
-
-.site-content input {
-    padding: 6px;
-    border: 1px solid #888;
-    font-size: 13px;
-}
-
-.site-content button {
-    background: #ddd;
-    border: 1px solid #888;
-    padding: 6px 12px;
-    font-size: 12px;
-}
-
-.site-content button:hover {
-    background: #ccc;
-}
-
-#hint-text {
-    margin-top: 10px;
-    color: #344b70;
-}
-
-#password-feedback {
-    margin-top: 10px;
-}
-
-.start-menu {
-    display: none;
-    position: absolute;
-    bottom: 8px;
-    left: 8px;
-    width: 180px;
-    background: #c0c0c0;
-    border: 2px outset white;
-    padding: 5px;
-    z-index: 1000;
-}
-
-.start-menu.open {
-    display: block;
-}
-
-.start-menu button {
-    width: 100%;
-    padding: 9px;
-    border: 1px solid transparent;
-    background: #c0c0c0;
-    text-align: left;
-    font-size: 12px;
-}
-
-.start-menu button:hover {
-    background: #ddd;
-}
-
-.start-menu hr {
-    margin: 5px 0;
-}
-
-
-.taskbar {
-    height: 38px;
-    min-height: 38px;
-    background: #c0c0c0;
-    border-top: 2px solid white;
-    display: flex;
-    align-items: center;
-    padding: 3px 5px;
-    gap: 10px;
-}
-
-.start-button {
-    height: 29px;
-    width: 75px;
-    background: #c0c0c0;
-    border: 2px outset white;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-.start-button:active {
-    border: 2px inset white;
-}
-
-.taskbar-apps {
-    flex: 1;
-    display: flex;
-    gap: 5px;
-    overflow: hidden;
-}
-
-.taskbar-app {
-    min-width: 75px;
-    max-width: 130px;
-    padding: 5px 10px;
-    background: #c0c0c0;
-    border: 2px outset white;
-    font-size: 11px;
-    overflow: hidden;
-}
-
-.taskbar-app.active {
-    border: 2px inset white;
-}
-
-.taskbar-clock {
-    min-width: 75px;
-    height: 27px;
-    padding: 6px;
-    text-align: center;
-    background: #c0c0c0;
-    border: 1px inset white;
-    font-size: 11px;
-}
-
-
-@media (max-width: 650px) {
+    .browser-window,
+    .files-window,
+    .messages-window,
+    .recycle-window {
+        left: 10px;
+        top: 70px;
+        width: calc(100% - 20px);
+        max-width: none;
+    }
 
     .browser-window {
-        width: calc(100% - 10px);
-        height: calc(100% - 15px);
+        height: 500px;
     }
 
-    .browser-content {
-        padding: 10px;
+    .browser-page {
+        height: 390px;
     }
 
-    .site-header {
-        padding: 15px;
-    }
-
-    .site-header h1 {
-        font-size: 20px;
-    }
-
-    .site-nav button {
-        padding: 6px 8px;
-    }
-
-    #files,
-    #messages,
-    #trash {
-        left: 5px;
-        top: 40px;
-        width: calc(100% - 10px);
+    .taskbar-app {
+        min-width: 80px;
     }
 }
